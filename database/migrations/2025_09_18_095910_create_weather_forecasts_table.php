@@ -16,12 +16,12 @@ return new class extends Migration
             $table->string('lat');
             $table->string('lon');
             $table->json('properties');
-            $table->dateTime('end_at');
-            $table->dateTime('start_at');
-            $table->dateTime('expires');
-            $table->dateTime('last_modified');
+            $table->dateTime('expires_at');
+            $table->dateTime('last_modified_at');
             $table->dateTime('forecasted_at');
             $table->timestamps();
+
+            $table->unique(['lat', 'lon']);
         });
     }
 
